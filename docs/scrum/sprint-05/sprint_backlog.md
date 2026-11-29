@@ -11,13 +11,13 @@
 | S5-T02 | PBI-02, PBI-08 | Memasukkan dokumen knowledge base tambahan dari *Product Owner* dengan rujukan nama dokumen dan halaman | Done | D-53, EXP-010, [log teknis](../../technical/sprint-05.md) |
 | S5-T03 | SUP-03 | Mengganti evaluator Ragas ke Groq versi gratis dan menguji ketiga metrik dengan satu contoh | Done | D-52, [smoke test](../../technical/smoke_tests.md) §8 |
 | S5-T04 | SUP-01 | Menyusun dataset ground truth awal sekitar 30 pertanyaan beserta jawaban acuan dan konteks rujukan | Done | [dataset_ground_truth.md](dataset_ground_truth.md), D-56, D-57 |
-| S5-T05 | SUP-01 | Validasi dataset bersama *Product Owner* | In Progress | Lembar validasi diserahkan |
-| S5-T06 | SUP-02 | Uji kasus angka, tanggal, persyaratan, parafrasa, multi-bagian, tidak tercakup, non-PKL, dan waktu jawab pagi, siang, malam | In Progress | EXP-010, EXP-011 |
-| S5-T07 | SUP-02 | Kalibrasi dan pembekuan pengaturan untuk evaluasi akhir | To Do | |
+| S5-T05 | SUP-01 | Validasi dataset bersama *Product Owner* | Dibawa ke Sprint 6 | Lembar validasi diserahkan, menunggu pemeriksaan *Product Owner* |
+| S5-T06 | SUP-02 | Uji kasus angka, tanggal, persyaratan, parafrasa, multi-bagian, tidak tercakup, non-PKL, dan waktu jawab pagi, siang, malam | Done, pengukuran pagi, siang, malam dibawa ke Sprint 6 | EXP-010, EXP-011, EXP-012 |
+| S5-T07 | SUP-02 | Kalibrasi dan pembekuan pengaturan untuk evaluasi akhir | Done | D-59 |
 | S5-T08 | SUP-03 | Uji coba Ragas pada beberapa entri dataset | Done | [uji_coba_ragas.md](uji_coba_ragas.md), EXP-012 |
-| S5-T09 | PBI-08 | Pengelolaan dokumen tambahan di ruang admin | In Progress | D-53 |
-| S5-T10 | SUP-07 | Memeriksa enam pernyataan UAT pada Tabel 3.7 | To Do | |
-| S5-T11 | SUP-04 | Perbandingan hosting dan estimasi biaya | To Do | |
+| S5-T09 | PBI-08 | Pengelolaan dokumen tambahan di ruang admin | Dibawa ke Sprint 6 | D-53, ruang admin menampilkan dan selalu menyertakan dokumen tambahan, menambah dan melepas dokumen dari website belum ada |
+| S5-T10 | SUP-07 | Memeriksa enam pernyataan UAT pada Tabel 3.7 | Dibawa ke Sprint 6 | |
+| S5-T11 | SUP-04 | Perbandingan hosting dan estimasi biaya | Dibawa ke Sprint 6 | |
 
 ## Log Pengerjaan
 
@@ -204,5 +204,8 @@ Satu entri per sesi kerja, ditulis setelah sesi selesai.
 **Hambatan**
 - Tidak ada.
 
+- Developer memutuskan hasil uji coba dibiarkan apa adanya: pengaturan Pekael dan penilai tidak diubah berdasarkan nilai uji coba, lalu dibekukan untuk evaluasi akhir (S5-T07, D-59).
+- *Sprint Review* dan *Sprint Retrospective* Sprint 5 disiapkan untuk bimbingan.
+
 **Berikutnya**
-- Membahas temuan uji coba pada pembekuan pengaturan (S5-T07): kalimat basa-basi pada gaya jawaban, bahasa petunjuk penilai Answer Relevancy, dan pencarian untuk pertanyaan dasar hukum dan tempat pendaftaran.
+- Bimbingan: *Sprint Review* dan *Sprint Retrospective*, validasi lembar dataset oleh *Product Owner*.

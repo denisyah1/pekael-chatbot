@@ -74,6 +74,11 @@ SPRINT_DOCUMENTS = {
         "Lampiran: Product Backlog Utama",
         "Sprint Report {n}: Product Backlog",
     ),
+    "materi_bimbingan": (
+        "SPRINT REPORT {n}",
+        "Lampiran: Materi Bimbingan",
+        "Sprint Report {n}: Materi Bimbingan",
+    ),
     "uji_coba_ragas": (
         "SPRINT REPORT {n}",
         "Lampiran: Laporan Uji Coba Evaluasi Ragas",
