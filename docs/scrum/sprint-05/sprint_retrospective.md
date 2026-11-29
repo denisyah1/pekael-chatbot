@@ -56,8 +56,8 @@ Lembar ini memuat hasil *Sprint Retrospective* Sprint 5, yaitu evaluasi cara ker
 |---|---|
 | *Sprint Planning* terlaksana dan divalidasi *Product Owner* | ☑ |
 | Logbook diisi setiap hari kerja aktif | ☑ |
-| *Sprint Review* terlaksana dan Increment divalidasi *Product Owner* | ☐ |
-| *Sprint Retrospective* terlaksana | ☐ |
+| *Sprint Review* terlaksana dan Increment divalidasi *Product Owner* | ☑ |
+| *Sprint Retrospective* terlaksana | ☑ |
 | Product Backlog diperbarui | ☑ |
 
 ## Konfirmasi Scrum Master

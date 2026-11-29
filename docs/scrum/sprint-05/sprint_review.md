@@ -17,7 +17,7 @@ Lembar ini memuat hasil *Sprint Review* Sprint 5, yaitu Increment yang dihasilka
 
 Menghasilkan kandidat Pekael yang isinya sudah divalidasi *Product Owner*: knowledge base mencakup Buku Pedoman PKL dan dokumen knowledge base tambahan dari *Product Owner*, dataset evaluasi sekitar 30 pertanyaan beserta jawaban acuan telah divalidasi, pengaturan pencarian dan instruksi jawaban dibekukan untuk evaluasi akhir, dan uji coba evaluasi Ragas dengan layanan gratis berjalan, sehingga Sprint 6 dapat langsung dipakai untuk penerapan, evaluasi, dan UAT.
 
-Status pencapaian: ☐ Tercapai ☐ Tercapai sebagian ☐ Tidak tercapai
+Status pencapaian: ☐ Tercapai ☑ Tercapai sebagian ☐ Tidak tercapai
 
 ## Increment yang dihasilkan
 
@@ -67,7 +67,7 @@ Status pencapaian: ☐ Tercapai ☐ Tercapai sebagian ☐ Tidak tercapai
 
 Berdasarkan pemeriksaan terhadap Increment Sprint 5 pada lembar ini, *Product Owner* menyatakan Increment tersebut:
 
-☐ Diterima
+☑ Diterima
 ☐ Diterima dengan catatan: ........................................................................
 ☐ Belum diterima, pekerjaan dikembalikan ke Product Backlog
 

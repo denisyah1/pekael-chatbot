@@ -8,20 +8,21 @@ PKL) with the expected behaviour. It writes
 - ``data/evaluation/ground_truth.jsonl``: the dataset with reference contexts (full text of the
   source pages) and source pages, read by the evaluation scripts (not committed, NFR-07),
 - ``docs/scrum/sprint-05/dataset_ground_truth.md``: the validation sheet for the Product Owner,
-  without source pages.
+  without source pages, only with ``--sheet`` (v2 was validated on 26 November 2026, v3 applies
+  the Product Owner's choice for E4, D-60).
 
 Corrections from the Product Owner are made here, then the script is run again so the
 dataset and the sheet stay identical. No API calls. Usage from the project root:
 
-    .venv\\Scripts\\python.exe scripts\\build_ground_truth.py
+    .venv\\Scripts\\python.exe scripts\\build_ground_truth.py [--sheet]
 """
 
 import json
 import sys
 from pathlib import Path
 
-VERSION = "v2"
-DRAFTED = "24 November 2026"
+VERSION = "v3"
+DRAFTED = "26 November 2026"
 HANDBOOK = "Pedoman-PKL-2025.pdf"
 EXTRA = "Knowledge_Base_PKL_PTIK_UNJ-2.pdf"
 HANDBOOK_PAGES = Path("data/processed/Pedoman-PKL-2025")
@@ -186,13 +187,11 @@ PKL = [
      "surat keterangan atau sertifikat PKL dari perusahaan, dan berita acara.",
      P(24) + K(4), None),
     ("E4", "Urutan sistematika laporan", "Daftar, beberapa bagian", "Bagaimana contoh urutan sistematika laporan PKL?",
-     "Contoh urutan sistematika laporan PKL: halaman judul, lembar persetujuan, kata pengantar, daftar isi, daftar gambar, daftar tabel, daftar lampiran, "
-     "Bab I Pendahuluan (latar belakang, tujuan, manfaat, metode pelaksanaan), Bab II Pelaksanaan PKL (profil DUDI, lingkup pekerjaan, program pelaksanaan, jadwal pelaksanaan, pelaksanaan PKL), "
-     "Bab III Studi Kasus atau Analisis Pekerjaan (analisis pekerjaan, hambatan dan solusi, pengembangan, kesimpulan, saran), daftar pustaka, dan lampiran. "
-     "Sistematika dapat disesuaikan dengan ketentuan fakultas dan program studi.",
-     P(22, 23, 25) + K(6, 7),
-     "Buku Pedoman memuat tiga versi (Bab I sampai V pada ketentuan penulisan, empat bab pada uraian sistematika, tiga bab pada contoh daftar isi). Dokumen tambahan menutup dengan susunan Bab I Pendahuluan, Bab II Profil Instansi, "
-     "Bab III Metode dan Pelaksanaan, Bab IV Pembahasan, Bab V Kesimpulan dan Saran. Mohon *Product Owner* menetapkan versi yang dipakai sebagai jawaban acuan."),
+     "Sistematika laporan PKL: bagian awal berisi halaman judul, lembar persetujuan, kata pengantar, daftar isi, serta daftar gambar, daftar tabel, dan daftar lampiran bila diperlukan. "
+     "Bagian isi terdiri dari Bab I Pendahuluan, Bab II Profil Instansi, Bab III Metode dan Pelaksanaan, Bab IV Pembahasan, dan Bab V Kesimpulan dan Saran, "
+     "lalu diikuti daftar pustaka dan lampiran.",
+     K(6, 7) + P(22),
+     "Divalidasi Product Owner pada 26 November 2026: susunan Bab I sampai V dari dokumen knowledge base tambahan (D-60)."),
     ("E5", "Aspek nilai sikap (N1)", "Daftar", "Aspek apa saja yang dinilai pada nilai sikap (N1)?",
      "Nilai sikap (N1) menilai tujuh aspek: kerajinan atau kehadiran, tanggung jawab, prakarsa, kerja sama tim, kreativitas, kemandirian, dan penyesuaian dengan lingkungan. "
      "Nilai maksimalnya 35.",
@@ -359,11 +358,13 @@ def main() -> int:
     assert all(";" not in r["reference"] for r in rows), "documents use no semicolons"
     DATASET.parent.mkdir(parents=True, exist_ok=True)
     DATASET.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-    SHEET.parent.mkdir(parents=True, exist_ok=True)
-    SHEET.write_text(sheet(), encoding="utf-8")
+    if "--sheet" in sys.argv:  # the Sprint 5 sheet is the one the Product Owner validated (v2), keep it unless asked
+        SHEET.parent.mkdir(parents=True, exist_ok=True)
+        SHEET.write_text(sheet(), encoding="utf-8")
     counts = {c: sum(r["category"] == c for r in rows) for c in ("pkl", "pkl_redirect", "non_pkl")}
     print(f"{DATASET}: {len(rows)} entri {counts}, versi {VERSION}")
-    print(f"{SHEET}: lembar validasi")
+    if "--sheet" in sys.argv:
+        print(f"{SHEET}: lembar validasi")
     return 0
 
 
