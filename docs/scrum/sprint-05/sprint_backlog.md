@@ -14,7 +14,7 @@
 | S5-T05 | SUP-01 | Validasi dataset bersama *Product Owner* | In Progress | Lembar validasi diserahkan |
 | S5-T06 | SUP-02 | Uji kasus angka, tanggal, persyaratan, parafrasa, multi-bagian, tidak tercakup, non-PKL, dan waktu jawab pagi, siang, malam | In Progress | EXP-010, EXP-011 |
 | S5-T07 | SUP-02 | Kalibrasi dan pembekuan pengaturan untuk evaluasi akhir | To Do | |
-| S5-T08 | SUP-03 | Uji coba Ragas pada beberapa entri dataset | In Progress | [uji_coba_ragas.md](uji_coba_ragas.md), EXP-012 |
+| S5-T08 | SUP-03 | Uji coba Ragas pada beberapa entri dataset | Done | [uji_coba_ragas.md](uji_coba_ragas.md), EXP-012 |
 | S5-T09 | PBI-08 | Pengelolaan dokumen tambahan di ruang admin | In Progress | D-53 |
 | S5-T10 | SUP-07 | Memeriksa enam pernyataan UAT pada Tabel 3.7 | To Do | |
 | S5-T11 | SUP-04 | Perbandingan hosting dan estimasi biaya | To Do | |
@@ -185,3 +185,24 @@ Satu entri per sesi kerja, ditulis setelah sesi selesai.
 
 **Berikutnya**
 - Melanjutkan penilaian no. 19 sampai E6 setelah kuota pulih.
+
+### 2026-11-26
+
+**Dikerjakan**
+- Penilaian uji coba Ragas dilanjutkan untuk pertanyaan no. 19 sampai E6 memakai jawaban Pekael yang sudah tersimpan (S5-T08 selesai). Seluruh 36 pertanyaan kini dinilai: rerata Faithfulness 0,93, Answer Relevancy 0,90, dan Context Recall 0,97.
+- Setiap nilai rendah diperiksa manual dan dikelompokkan penyebabnya: kalimat pengantar atau penutup yang ramah, keterangan kecil yang ditambahkan Pekael, salah tafsir penilai, dan potongan teks yang tidak ditemukan pada pertanyaan dasar hukum dan tempat pendaftaran.
+- Ditemukan bahwa tebakan pertanyaan penilai untuk Answer Relevancy sering ditulis dalam bahasa Inggris, dengan kemiripan rata-rata 0,84 dibanding 0,96 untuk tebakan berbahasa Indonesia.
+- Laporan uji coba diperbarui dengan hasil 36 pertanyaan dan tabel penyebab ([uji_coba_ragas.md](uji_coba_ragas.md)).
+
+**Hasil test**
+- Pengujian otomatis: 351 lulus, 0 gagal.
+- Uji coba Ragas: 36 dari 36 pertanyaan dinilai, 0 metrik gagal.
+
+**File dibuat/diubah**
+- Dokumen: `uji_coba_ragas.md`, `sprint_backlog.md`, `experiment_log.md`, `technical/ragas_dry_run.md`.
+
+**Hambatan**
+- Tidak ada.
+
+**Berikutnya**
+- Membahas temuan uji coba pada pembekuan pengaturan (S5-T07): kalimat basa-basi pada gaya jawaban, bahasa petunjuk penilai Answer Relevancy, dan pencarian untuk pertanyaan dasar hukum dan tempat pendaftaran.

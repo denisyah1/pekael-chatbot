@@ -205,12 +205,12 @@ Jawaban lengkap: [`scrum/sprint-03/pemeriksaan_jawaban.md`](scrum/sprint-03/peme
 
 | | |
 |---|---|
-| Tanggal | 2026-11-25 |
+| Tanggal | 2026-11-25 dan 2026-11-26 (dua sesi penilaian) |
 | Sprint | 5 |
 | Tujuan | Memastikan ketiga metrik Ragas berjalan dari jawaban Pekael sampai nilai per pertanyaan, dan mengetahui kebutuhan kuota evaluator (S5-T08) |
 | Konfigurasi | Indeks `20261124T053813125686-565a9929`, `gemini-3.5-flash-lite`, `k=4`, ambang 0,64, evaluator `openai/gpt-oss-120b` (Groq, `max_tokens=4096`), embedding `gemini-embedding-001`, Ragas 0.4.3 |
 | Data uji | Dataset v2 scope `uji36` (36 pertanyaan), belum divalidasi *Product Owner* |
 | Prosedur | `run_ragas_evaluation.py --experiment EXP-012 --scope uji36 --pause 20`, hasil di `data/evaluation/results/EXP-012/` |
-| Hasil | 36/36 dijawab Pekael (median 1,79 s). 18/36 dinilai sebelum batas token harian Groq tercapai. Rerata 18 pertanyaan: Faithfulness 0,901, Answer Relevancy 0,906, Context Recall 0,972. Nilai terendah: Faithfulness no. 15 (0,333, salah tafsir evaluator) dan no. 14 (0,500, kalimat basa-basi), Context Recall no. 2 (0,500, halaman dasar hukum tidak terambil) |
-| Kesimpulan | Integrasi ketiga metrik berhasil dan setiap nilai dapat ditelusuri. Kalimat pengantar dan penutup yang ramah menurunkan Faithfulness, penilai dapat salah tafsir sehingga nilai rendah perlu diperiksa manual, dan pencarian belum menemukan halaman dasar hukum. Kuota gratis cukup untuk sekitar 21 pertanyaan per hari. Hasil ini uji coba, bukan hasil penelitian |
+| Hasil | 36/36 dijawab Pekael (median 1,79 s). Sesi pertama menilai no. 1–18 sampai batas token harian Groq, sesi kedua (`--resume`) menilai no. 19–E6 dengan jawaban tersimpan. Rerata 36 pertanyaan: Faithfulness 0,932 (26 bernilai 1), Answer Relevancy 0,898, Context Recall 0,972 (34 bernilai 1). Penyebab nilai rendah: kalimat pengantar atau penutup (no. 3, 5, 14, 30, E2, E3), keterangan tambahan Pekael (10, 16), salah tafsir evaluator (15, 19), potongan tidak terambil (Context Recall no. 2 dan 20). Pertanyaan buatan Answer Relevancy berbahasa Indonesia rerata cosine 0,963 (n=50), berbahasa Inggris 0,842 (n=58) |
+| Kesimpulan | Integrasi ketiga metrik berhasil dan setiap nilai dapat ditelusuri. Kalimat pengantar dan penutup yang ramah menurunkan Faithfulness, penilai dapat salah tafsir sehingga nilai rendah perlu diperiksa manual, dan pencarian belum menemukan halaman dasar hukum. Answer Relevancy lebih dipengaruhi bahasa pertanyaan buatan penilai daripada jawaban Pekael. Kuota gratis cukup untuk sekitar 21 pertanyaan per hari, sehingga evaluasi dibagi dua sesi. Hasil ini uji coba, bukan hasil penelitian |
 | Keputusan terkait | D-52, D-57, D-58 |

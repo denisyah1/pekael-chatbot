@@ -66,6 +66,32 @@ Panggilan per pertanyaan: Groq 6 kali, embedding Gemini 1 kali untuk pertanyaan 
 
 Rerata 18 pertanyaan: Faithfulness 0,9005 (median 1,0, min 0,3333), Answer Relevancy 0,9061 (median 0,8866, min 0,8091), Context Recall 0,9722 (median 1,0, min 0,5).
 
+**Sesi kedua (26 November 2026)**
+- `run_ragas_evaluation.py --experiment EXP-012 --scope uji36 --pause 20 --resume` → 18 baris gagal (no. 19–E6) dinilai ulang memakai `response` dan `retrieved_contexts` tersimpan, 20,4 menit, tanpa 429 harian, exit 0. `rows.jsonl` ditulis ulang satu baris per id.
+
+| id | Faithfulness | Answer Relevancy | Context Recall | Konteks yang terambil |
+|---|---|---|---|---|
+| 19 | 0,833 | 0,977 | 1,000 | KB 1, KB 1, Pedoman 13, 14 |
+| 20 | 1,000 | 0,799 | 0,500 | KB 2, Pedoman 13, KB 1, Pedoman 7 |
+| 21 | 1,000 | 0,920 | 1,000 | |
+| 22 | 1,000 | 0,951 | 1,000 | |
+| 23 | 1,000 | 0,967 | 1,000 | |
+| 24 | 1,000 | 0,966 | 1,000 | |
+| 25 | 1,000 | 0,938 | 1,000 | |
+| 26 | 1,000 | 0,715 | 1,000 | Pedoman 15, 14, KB 2, KB 2 |
+| 27 | 1,000 | 0,852 | 1,000 | |
+| 28 | 1,000 | 0,838 | 1,000 | |
+| 29 | 1,000 | 0,975 | 1,000 | |
+| 30 | 0,750 | 0,791 | 1,000 | KB 3, Pedoman 14, 7, 13 |
+| E1 | 1,000 | 0,830 | 1,000 | |
+| E2 | 0,833 | 0,940 | 1,000 | Pedoman 23, 25, 4, 24 |
+| E3 | 0,909 | 0,999 | 1,000 | KB 4, Pedoman 24, 23, 10 |
+| E4 | 1,000 | 0,797 | 1,000 | Pedoman 25, 23, KB 6, Pedoman 23 |
+| E5 | 1,000 | 0,888 | 1,000 | |
+| E6 | 1,000 | 0,880 | 1,000 | |
+
+**Rerata akhir 36 pertanyaan** (`summary.json`): Faithfulness 0,9315 (median 1,0, min 0,3333, 26 bernilai 1,0), Answer Relevancy 0,8981 (median 0,8878, min 0,7152), Context Recall 0,9722 (median 1,0, min 0,5, 34 bernilai 1,0). 0 metrik gagal.
+
 ## 5. Analisis nilai rendah (spec §10.3 langkah 6)
 
 | id | Metrik | Pernyataan yang tidak didukung | Kelompok penyebab |
@@ -77,8 +103,13 @@ Rerata 18 pertanyaan: Faithfulness 0,9005 (median 1,0, min 0,3333), Answer Relev
 | 15 | Faithfulness 0,333 | Empat syarat kelulusan dibaca sebagai klaim bahwa mahasiswa telah memenuhinya ("The context lists this as a graduation requirement, not as a confirmed fact about a particular student") | Evaluator (salah tafsir, jawaban sesuai sumber) |
 | 16 | Faithfulness 0,9 | "Pengulangan wajib bila mahasiswa melakukan pelanggaran berat" | Generation (kata "berat" tidak ada di sumber) |
 | 2 | Context Recall 0,5 | UU No. 20 Tahun 2003 dan Kepmendikbud No. 754/P/2020 (Pedoman hlm. 4–5) tidak terambil | Retrieval |
+| 19 | Faithfulness 0,833 | "Mahasiswa harus menentukan kelompok, lembaga, dan dosen pembimbing" (pernyataan buatan penilai dari daftar langkah Bagan 2.1), "Hal penting ... pengusulan tempat PKL" | Evaluator (pemecahan pernyataan) dan prompt |
+| 20 | Context Recall 0,5 | "Di PTIK, PKL juga didaftarkan di KRS ... Google Form" (dokumen tambahan hlm. 1–2) tidak ada di potongan terambil | Retrieval |
+| 30 | Faithfulness 0,75 | "The student should follow the time requirements to ensure smooth progress" | Prompt (kalimat penutup) |
+| E2 | Faithfulness 0,833 | "Bab I berisi pengantar seputar kegiatan magang" | Prompt (kalimat ringkasan) |
+| E3 | Faithfulness 0,909 | "Pastikan semua dokumen lengkap sebelum menyerahkan laporan" | Prompt (kalimat penutup) |
 
-Answer Relevancy: tebakan pertanyaan kadang identik tiga kali (no. 29 percobaan integrasi) dan kadang berbahasa Inggris (no. 14 tebakan 3: cosine 0,790 dibanding 0,951 untuk tebakan berbahasa Indonesia).
+Answer Relevancy: 108 pertanyaan buatan (36 × 3). Dengan penanda kata tanya (Indonesia: apa, bagaimana, berapa, siapa, kapan, di mana, apakah, Inggris: what, how, which, who, when, where, is, are, does, can, the), 50 berbahasa Indonesia dengan rerata cosine 0,963 dan 58 berbahasa Inggris dengan rerata cosine 0,842. Seluruh nilai di bawah 0,80 (no. 20, 26, 30, E4) berasal dari pertanyaan buatan berbahasa Inggris. Prompt `AnswerRelevancePrompt` Ragas berbahasa Inggris. Pertanyaan buatan sering identik tiga kali (no. 20, E4).
 
 ## 6. Jejak lengkap no. 14 (dari `rows.jsonl`)
 
@@ -91,7 +122,7 @@ Answer Relevancy: tebakan pertanyaan kadang identik tiga kali (no. 29 percobaan 
 ## 7. Kuota dan jadwal
 
 - Sekitar 9.400 token per pertanyaan, batas harian 200.000 token → sekitar 21 pertanyaan per 24 jam untuk satu model. Evaluasi 38 pertanyaan (Sprint 6) memerlukan dua hari dengan `--resume`.
-- Lanjutan uji coba: `run_ragas_evaluation.py --experiment EXP-012 --scope uji36 --pause 20 --resume` (hanya menilai ulang no. 19–E6, jawaban Pekael tidak diminta ulang).
+- Lanjutan uji coba: `run_ragas_evaluation.py --experiment EXP-012 --scope uji36 --pause 20 --resume` (hanya menilai ulang no. 19–E6, jawaban Pekael tidak diminta ulang). Dijalankan 26 November 2026, selesai tanpa batas harian.
 
 ## 8. Test
 
