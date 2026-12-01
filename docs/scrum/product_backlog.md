@@ -1,7 +1,7 @@
 # Product Backlog — Pekael
 
 > Sumber: proposal skripsi (Tabel Product Backlog) dan `project_spec.md` §13.
-> Product Owner: Bambang Satrio, S. Pd., M. Kom. · Terakhir diperbarui: 2026-11-26
+> Product Owner: Bambang Satrio, S. Pd., M. Kom. · Terakhir diperbarui: 2026-11-27
 
 ## Item Product Backlog (dari proposal)
 
@@ -25,7 +25,7 @@ Item berikut adalah aktivitas validasi dan evaluasi menurut spec §12. Item ini 
 | SUP-01 | Dataset ground truth dan validasi oleh PO | 5 | Diterima PO |
 | SUP-02 | Kalibrasi dan pembekuan parameter (k, threshold, chunking, prompt) | 5 | Diterima PO |
 | SUP-03 | Dry-run Ragas | 5 | Diterima PO |
-| SUP-04 | Pemilihan hosting dan estimasi biaya | 5–6 | Belum dimulai |
+| SUP-04 | Pemilihan hosting dan estimasi biaya | 5–6 | Selesai (menunggu review) |
 | SUP-05 | Deployment dan smoke test di lingkungan target | 6 | Belum dimulai |
 | SUP-06 | Evaluasi Ragas final (3 metrik) | 6 | Belum dimulai |
 | SUP-07 | UAT minimal 100 responden dan analisis | 6 | Belum dimulai |
@@ -48,3 +48,4 @@ Nilai status: `Belum dimulai` · `Dikerjakan` · `Selesai (menunggu review)` · 
 | 2026-11-19 | Sprint 4 diterima. PBI-06, PBI-07, dan PBI-08 selesai. Pemeriksaan label daftar topik dibawa ke Sprint 5. Pengelolaan beberapa dokumen knowledge base dicatat untuk Sprint 5 | Sprint 4 Review | PO |
 | 2026-11-20 | Sprint 5 dimulai dengan SUP-01 sampai SUP-04. Dokumen knowledge base tambahan dari *Product Owner* (8 halaman) dimasukkan ke knowledge base bersama Buku Pedoman (lanjutan PBI-02 dan PBI-08, D-53). Evaluator Ragas diganti dari OpenAI ke Groq versi gratis (D-52) | Sprint 5 Planning | PO |
 | 2026-11-26 | SUP-02 dan SUP-03 selesai. SUP-01 menunggu validasi dataset oleh *Product Owner*. SUP-04, pemeriksaan pernyataan UAT, dan pengelolaan dokumen tambahan dari ruang admin (lanjutan PBI-08) dibawa ke Sprint 6 | Sprint 5 Review | PO |
+| 2026-11-27 | Sprint 6 dimulai dengan SUP-04 sampai SUP-07 dan lanjutan PBI-08 (pengelolaan dokumen tambahan dari ruang admin). Hosting ditetapkan Railway (D-61) | Sprint 6 Planning | PO |
