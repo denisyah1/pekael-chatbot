@@ -11,7 +11,7 @@
 | S6-T02 | SUP-05 | Menyiapkan berkas penerapan Railway | Done | D-62, [panduan penerapan](../../technical/deployment_railway.md) |
 | S6-T03 | SUP-05 | Menerapkan Pekael di Railway dan smoke test fungsi utama | To Do | |
 | S6-T04 | PBI-08 | Menambah dan melepas dokumen tambahan dari ruang admin (dibawa dari Sprint 5) | To Do | |
-| S6-T05 | SUP-07 | Memeriksa enam pernyataan UAT Tabel 3.7 dan menyiapkan kuesioner (dibawa dari Sprint 5) | To Do | |
+| S6-T05 | SUP-07 | Memeriksa enam pernyataan UAT Tabel 3.7 dan menyiapkan kuesioner (dibawa dari Sprint 5) | Done | [kuesioner_uat.md](kuesioner_uat.md), D-63 |
 | S6-T06 | SUP-05 | Mengukur waktu jawab di website publik pada pagi, siang, dan malam (dibawa dari Sprint 5) | To Do | |
 | S6-T07 | SUP-06 | Evaluasi akhir Ragas 38 pertanyaan dalam dua sesi dan pemeriksaan terpisah 6 pertanyaan arahan dan di luar PKL | To Do | |
 | S6-T08 | SUP-07 | Penyebaran UAT minimal 100 responden | To Do | |
@@ -76,3 +76,27 @@ Satu entri per sesi kerja, ditulis setelah sesi selesai.
 
 **Berikutnya**
 - Developer membuat proyek Railway dan menerapkan Pekael, lalu smoke test di website (S6-T03).
+
+### 2026-11-29
+
+**Dikerjakan**
+- Kuesioner UAT disusun (S6-T05, [kuesioner_uat.md](kuesioner_uat.md)) dari enam pernyataan yang diberikan Developer. Keenam pernyataan sama persis dengan tabel instrumen proposal, tanpa tambahan atau perubahan butir: tiga pengujian kinerja dan tiga pengujian kepuasan pengguna, dengan skala Likert 5 poin.
+- Kuesioner dilengkapi teks pembuka untuk responden, pertanyaan penyaring (mahasiswa aktif PTIK, angkatan, dan sudah mencoba Pekael) yang tidak dihitung dalam skor, kolom kritik dan saran yang tidak wajib, panduan pembuatan di Google Form, dan cara menghitung persentase penerimaan sesuai rumus proposal.
+- Kuesioner tidak meminta nama, NIM, atau alamat email. Satu orang dibatasi satu kali pengisian melalui pengaturan Google Form.
+- Diusulkan aturan pembulatan dua angka di belakang koma dengan batas atas kategori inklusif, untuk dikonfirmasi dosen pembimbing (D-63).
+
+**Hasil test**
+- Pengujian otomatis: 358 lulus, 0 gagal (tidak ada perubahan kode aplikasi).
+
+**File dibuat/diubah**
+- Dokumen: `kuesioner_uat.md` (baru), `sprint_backlog.md`, `decision_log.md`.
+- Skrip: `export_docs.py` (judul lampiran kuesioner).
+
+**Keputusan**
+- D-63 susunan kuesioner UAT dan aturan pembulatan.
+
+**Hambatan**
+- Jumlah butir per kategori (tiga) berbeda dengan narasi proposal (lima sampai tujuh) dan perlu dikonfirmasi dosen pembimbing sebelum formulir disebar.
+
+**Berikutnya**
+- Membuat Google Form, lalu menyebarkannya setelah Pekael di Railway lolos smoke test (S6-T03, S6-T08).
