@@ -20,6 +20,7 @@ from pekael.core.schemas import IngestionReport, ResponseStatus
 from pekael.loaders.pdf_loader import DocumentLoadError, parse_page_ranges
 from pekael.models.embeddings import EmbeddingError
 from pekael.services.admin_auth import AdminAuthenticator
+from pekael.services.kb_bundle import BundleError, install_bundle
 from pekael.services.ocr_service import OcrService, OcrUnavailableError
 from pekael.ui import student_page, theme
 from pekael.vectorstores.base import IndexNotReadyError, VectorStoreError
@@ -210,8 +211,32 @@ def render_replace(manager: ChatbotManager, config: AppConfig) -> None:
 
 # ---------- other tabs ----------
 
-def render_versions(manager: ChatbotManager) -> None:
+def render_restore(manager: ChatbotManager, config: AppConfig) -> None:
+    """Install a signed knowledge base bundle made on the developer's laptop (D-62)."""
+    with st.expander("Pulihkan dari paket knowledge base", icon=":material/upload_file:"):
+        if not config.kb_bundle_key:
+            st.caption("KB_BUNDLE_KEY belum diatur di server, paket tidak dapat diperiksa.")
+            return
+        st.caption("Paket dibuat dengan scripts/export_kb_bundle.py dan hanya dipasang bila tanda tangannya cocok.")
+        bundle = st.file_uploader("Paket knowledge base (.zip)", type=["zip"], key="pk-bundle")
+        if not (bundle and st.button("Pasang dan aktifkan", key="pk-bundle-install", type="primary")):
+            return
+        try:
+            build_id = install_bundle(bundle.getvalue(), config.kb_bundle_key.get_secret_value(), config.faiss_index_path)
+            manager.vector_store.activate_version(build_id)
+        except (BundleError, IndexNotReadyError) as exc:
+            logger.error("Bundle rejected: %s", type(exc).__name__)
+            st.markdown(theme.report_box([f"<b>Paket ditolak.</b> {escape(str(exc))}"], failed=True), unsafe_allow_html=True)
+            return
+        manager.clear_cache()
+        logger.info("Knowledge base bundle %s installed", build_id)
+        st.toast("Paket knowledge base terpasang dan aktif.", icon=":material/task_alt:")
+        st.rerun()
+
+
+def render_versions(manager: ChatbotManager, config: AppConfig) -> None:
     store = manager.vector_store
+    render_restore(manager, config)
     versions = store.versions() if hasattr(store, "versions") else []
     if not versions:
         st.info("Belum ada versi knowledge base.")
@@ -324,7 +349,7 @@ def render_dashboard(user: str) -> None:
     with tabs[0]:
         render_replace(manager, config)
     with tabs[1]:
-        render_versions(manager)
+        render_versions(manager, config)
     with tabs[2]:
         render_try(manager, config)
     with tabs[3]:

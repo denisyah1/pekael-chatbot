@@ -9,6 +9,8 @@ data/source/*
 data/processed/*
 data/index/*
 data/corrections/*
+# Signed knowledge base bundles for the hosted Pekael (D-62): they contain the indexed text
+data/bundles/
 !data/source/.gitkeep
 !data/processed/.gitkeep
 !data/index/.gitkeep

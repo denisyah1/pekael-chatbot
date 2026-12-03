@@ -40,3 +40,14 @@ Tarif pemakaian: RAM $10 per GB per bulan, CPU $20 per vCPU per bulan, volume $0
 
 **Uji**
 - `pytest` → **351 lulus, 0 gagal**.
+
+## Sesi 2 — 28 November 2026
+
+**Berkas penerapan (S6-T02, D-62)**: rincian dan langkah di [deployment_railway.md](deployment_railway.md).
+- `Dockerfile`, `.dockerignore`, `railway.toml` (baru). Volume dipasang di `/app/data`, sehingga path relatif `data/index` dan lainnya tidak perlu diubah.
+- `src/pekael/services/kb_bundle.py`: `create_bundle`, `read_bundle` (isi zip harus tepat `index.faiss`, `index.pkl`, `manifest.json`, `SIGNATURE`, ukuran maksimal 50 MB per file, `build_id` sesuai pola, tanda tangan HMAC-SHA256 dibandingkan dengan `hmac.compare_digest` sebelum apa pun ditulis), `install_bundle` (folder sementara berawalan `.building-` lalu rename).
+- `config/settings.py`: `kb_bundle_key` (secret, ikut disamarkan di log). `scripts/check_secrets.py`: `KB_BUNDLE_KEY=` bernilai ditolak.
+- `ui/admin_page.py`: `render_restore()` di tab Riwayat versi, memasang paket lalu `activate_version()` dan mengosongkan simpanan jawaban.
+- `scripts/export_kb_bundle.py` → `data/bundles/kb-20261124T053813125686-565a9929.zip` (188 KB). `scripts/railway_variables.py` → `.env.railway` (23 variabel, `TESSERACT_CMD` kosong, `APP_ENV=production`), `KB_BUNDLE_KEY` dibuat dengan `secrets.token_urlsafe(32)`.
+- `.gitignore`: `data/bundles/` ditambahkan setelah `git status` menunjukkan folder itu belum dikecualikan.
+- `pytest` → **357 lulus, 0 gagal** (`test_kb_bundle.py`: pemindahan versi ke server kosong, paket diubah atau kunci lain ditolak tanpa menulis apa pun, isi zip tidak terduga ditolak, bukan zip atau tanpa kunci ditolak, daftar variabel Railway tanpa Groq, NIM, dan path Windows).

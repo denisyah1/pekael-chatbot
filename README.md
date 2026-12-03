@@ -136,8 +136,13 @@ Uji ketiga metrik Ragas (evaluator Groq versi gratis dan embedding Gemini, satu 
 Evaluasi Ragas pada dataset (`data/evaluation/ground_truth.jsonl`, dibuat `scripts/build_ground_truth.py`). Kuota gratis Groq cukup untuk sekitar 21 pertanyaan per hari, lanjutkan dengan `--resume`:
 
 ```powershell
-.\.venv\Scripts\python.exe scriptsun_ragas_evaluation.py --experiment EXP-012 --scope uji36 --pause 20 [--resume]
+.\.venv\Scripts\python.exe scripts
+un_ragas_evaluation.py --experiment EXP-012 --scope uji36 --pause 20 [--resume]
 ```
+
+### Penerapan di Railway
+
+Langkah lengkap di [`docs/technical/deployment_railway.md`](docs/technical/deployment_railway.md). Ringkasnya: buat daftar variabel (`scriptsailway_variables.py`), kemas knowledge base (`scripts\export_kb_bundle.py`), deploy repository dari Railway dengan volume di `/app/data`, lalu pasang paket knowledge base dari ruang admin (Riwayat versi).
 
 Hasil smoke test dicatat di [`docs/technical/smoke_tests.md`](docs/technical/smoke_tests.md).
 

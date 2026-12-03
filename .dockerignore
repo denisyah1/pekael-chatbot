@@ -1,0 +1,20 @@
+# Never send secrets, research data or local tooling to the image build
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+data/
+docs/
+tests/
+scripts/
+.venv/
+venv/
+.git/
+.claude/
+CLAUDE.md
+MEMORY.md
+**/__pycache__/
+*.pyc
+.pytest_cache/
+*.pdf
+*.docx

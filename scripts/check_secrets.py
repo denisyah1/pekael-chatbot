@@ -14,7 +14,7 @@ KEY_PATTERNS = {
     "Google auth token": re.compile(r"AQ\.[A-Za-z0-9_-]{20,}"),
     "Groq API key": re.compile(r"gsk_[A-Za-z0-9]{20,}"),
 }
-SECRET_ASSIGNMENT = re.compile(r"^\s*(GEMINI_API_KEY|GROQ_API_KEY|OPENAI_API_KEY|ADMIN_PASSWORD)\s*=\s*(\S+)")
+SECRET_ASSIGNMENT = re.compile(r"^\s*(GEMINI_API_KEY|GROQ_API_KEY|OPENAI_API_KEY|ADMIN_PASSWORD|KB_BUNDLE_KEY)\s*=\s*(\S+)")
 PLACEHOLDER_PREFIX = "replace_with_"
 ENV_FILE = re.compile(r"(^|/)\.env(\..+)?$")
 

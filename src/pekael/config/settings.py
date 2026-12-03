@@ -57,6 +57,8 @@ class AppConfig(BaseModel):
     # Admin (single account)
     admin_username: str | None = None
     admin_password: SecretStr | None = None
+    # Signs knowledge base bundles moved to a server from the admin room (D-62)
+    kb_bundle_key: SecretStr | None = None
 
     # Ragas evaluator LLM (evaluation scripts only): Groq free tier through its
     # OpenAI-compatible API (D-52). Answer Relevancy embeddings use Gemini (OD-05).
@@ -126,5 +128,5 @@ class AppConfig(BaseModel):
 
     def secret_values(self) -> list[str]:
         """Plain secret values, used only to redact them from logs."""
-        secrets = (self.gemini_api_key, self.admin_password, self.groq_api_key)
+        secrets = (self.gemini_api_key, self.admin_password, self.groq_api_key, self.kb_bundle_key)
         return [s.get_secret_value() for s in secrets if s and s.get_secret_value()]

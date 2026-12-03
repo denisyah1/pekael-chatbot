@@ -8,7 +8,7 @@
 | ID task | Item | Task | Status | Bukti (file / test / laporan) |
 |---|---|---|---|---|
 | S6-T01 | SUP-04 | Menetapkan Railway sebagai platform, memeriksa batas paket, dan menyusun estimasi biaya | Done | D-61, [log teknis](../../technical/sprint-06.md) |
-| S6-T02 | SUP-05 | Menyiapkan berkas penerapan Railway | To Do | |
+| S6-T02 | SUP-05 | Menyiapkan berkas penerapan Railway | Done | D-62, [panduan penerapan](../../technical/deployment_railway.md) |
 | S6-T03 | SUP-05 | Menerapkan Pekael di Railway dan smoke test fungsi utama | To Do | |
 | S6-T04 | PBI-08 | Menambah dan melepas dokumen tambahan dari ruang admin (dibawa dari Sprint 5) | To Do | |
 | S6-T05 | SUP-07 | Memeriksa enam pernyataan UAT Tabel 3.7 dan menyiapkan kuesioner (dibawa dari Sprint 5) | To Do | |
@@ -45,3 +45,33 @@ Satu entri per sesi kerja, ditulis setelah sesi selesai.
 
 **Berikutnya**
 - Menyiapkan berkas penerapan Railway (S6-T02) dan memeriksa pernyataan UAT (S6-T05).
+
+### 2026-11-28
+
+**Dikerjakan**
+- Berkas penerapan Railway disiapkan (S6-T02): lingkungan Python 3.11 dengan Tesseract, perintah menjalankan website pada port dari Railway, pemeriksaan kesehatan website, dan daftar berkas yang tidak boleh ikut ke server.
+- Knowledge base dan dokumen sumber tidak ada di repository, sehingga dibuat cara memindahkannya ke server tanpa membangun ulang (D-62): versi yang sudah dibekukan dikemas menjadi satu paket bertanda tangan di laptop, lalu dipasang dari ruang admin. Server hanya memasang paket yang tanda tangannya cocok dengan kunci rahasia, sehingga isi knowledge base di website sama persis dengan yang dievaluasi.
+- Skrip pembuat daftar pengaturan Railway disiapkan. Skrip hanya menyalin pengaturan yang dibutuhkan website dan tidak menyalin kunci evaluasi maupun NIM dan NIP. Nilai tidak pernah ditampilkan di layar.
+- Uji lokal: seluruh paket Python tersedia untuk Linux, website berjalan dengan perintah yang sama seperti di Railway, dan simulasi server kosong berhasil memasang paket knowledge base.
+- Ditemukan folder paket knowledge base belum dikecualikan dari Git, padahal isinya teks knowledge base. Folder tersebut ditambahkan ke daftar pengecualian sebelum ada yang tersimpan.
+- Panduan penerapan langkah demi langkah ditulis ([deployment_railway.md](../../technical/deployment_railway.md)).
+
+**Hasil test**
+- Pengujian otomatis: 357 lulus, 0 gagal (bertambah 6 test untuk paket knowledge base dan daftar pengaturan Railway).
+- Uji lokal website: pemeriksaan kesehatan `ok`, halaman admin terbuka.
+
+**File dibuat/diubah**
+- Penerapan: `Dockerfile`, `.dockerignore`, `railway.toml`, `.gitignore`.
+- Kode: `services/kb_bundle.py` (baru), pengaturan, ruang admin.
+- Skrip: `export_kb_bundle.py`, `railway_variables.py` (baru), `check_secrets.py`.
+- Test: `test_kb_bundle.py` (baru).
+- Dokumen: `sprint_backlog.md`, `decision_log.md`, `README.md`, `technical/sprint-06.md`, `technical/deployment_railway.md`.
+
+**Keputusan**
+- D-62 paket knowledge base bertanda tangan untuk server.
+
+**Hambatan**
+- Docker Desktop tidak berjalan di laptop, sehingga image pertama kali dibangun di Railway.
+
+**Berikutnya**
+- Developer membuat proyek Railway dan menerapkan Pekael, lalu smoke test di website (S6-T03).
