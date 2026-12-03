@@ -100,3 +100,14 @@ def test_railway_variables_copy_only_website_settings_and_add_a_bundle_key(tmp_p
     assert "GROQ" not in out and "NIM_" not in out
     assert "KB_BUNDLE_KEY=" in (tmp_path / ".env").read_text(encoding="utf-8")
     assert secret not in capsys.readouterr().out  # values are never printed
+
+
+def test_missing_hosting_settings_are_named_without_values():
+    from pydantic import SecretStr
+
+    from pekael.config.app_configurator import AppConfigurator
+    from pekael.config.settings import AppConfig
+
+    config = AppConfig(gemini_api_key=SecretStr("AIza" + "k" * 35), admin_username="admin1")
+
+    assert AppConfigurator.missing_settings(config) == ["ADMIN_PASSWORD", "KB_BUNDLE_KEY"]

@@ -39,7 +39,22 @@ class AppConfigurator:
         if overridden:  # names only, never values
             logger.warning("Environment variables override .env for: %s", ", ".join(overridden))
         merged.update(os.environ)
-        return AppConfig.from_env(merged)
+        config = AppConfig.from_env(merged)
+        missing = AppConfigurator.missing_settings(config)
+        if missing:  # names only, so a hosting log shows which variables did not arrive
+            logger.warning("Settings not set (check the hosting variables and redeploy): %s", ", ".join(missing))
+        return config
+
+    @staticmethod
+    def missing_settings(config: AppConfig) -> list[str]:
+        """Variables the website needs that are empty or still placeholders."""
+        wanted = {
+            "GEMINI_API_KEY": config.gemini_api_key,
+            "ADMIN_USERNAME": config.admin_username,
+            "ADMIN_PASSWORD": config.admin_password,
+            "KB_BUNDLE_KEY": config.kb_bundle_key,
+        }
+        return [name for name, value in wanted.items() if not value]
 
     @staticmethod
     def overridden_settings(file_values: dict) -> list[str]:

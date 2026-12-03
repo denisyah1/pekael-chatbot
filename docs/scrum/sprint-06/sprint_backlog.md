@@ -55,9 +55,10 @@ Satu entri per sesi kerja, ditulis setelah sesi selesai.
 - Uji lokal: seluruh paket Python tersedia untuk Linux, website berjalan dengan perintah yang sama seperti di Railway, dan simulasi server kosong berhasil memasang paket knowledge base.
 - Ditemukan folder paket knowledge base belum dikecualikan dari Git, padahal isinya teks knowledge base. Folder tersebut ditambahkan ke daftar pengecualian sebelum ada yang tersimpan.
 - Panduan penerapan langkah demi langkah ditulis ([deployment_railway.md](../../technical/deployment_railway.md)).
+- Pada percobaan penerapan pertama, ruang admin di Railway menyatakan login admin nonaktif karena akun admin tidak terbaca dari pengaturan Railway. Website kini mencatat nama pengaturan penting yang belum terisi (tanpa nilainya) saat dijalankan, sehingga penyebabnya terlihat di catatan penerapan.
 
 **Hasil test**
-- Pengujian otomatis: 357 lulus, 0 gagal (bertambah 6 test untuk paket knowledge base dan daftar pengaturan Railway).
+- Pengujian otomatis: 358 lulus, 0 gagal (bertambah 7 test untuk paket knowledge base, daftar pengaturan Railway, dan pengaturan yang belum terisi).
 - Uji lokal website: pemeriksaan kesehatan `ok`, halaman admin terbuka.
 
 **File dibuat/diubah**
