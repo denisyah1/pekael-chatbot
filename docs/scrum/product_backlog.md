@@ -1,7 +1,7 @@
 # Product Backlog — Pekael
 
 > Sumber: proposal skripsi (Tabel Product Backlog) dan `project_spec.md` §13.
-> Product Owner: Bambang Satrio, S. Pd., M. Kom. · Terakhir diperbarui: 2026-11-27
+> Product Owner: Bambang Satrio, S. Pd., M. Kom. · Terakhir diperbarui: 2026-12-03
 
 ## Item Product Backlog (dari proposal)
 
@@ -25,9 +25,9 @@ Item berikut adalah aktivitas validasi dan evaluasi menurut spec §12. Item ini 
 | SUP-01 | Dataset ground truth dan validasi oleh PO | 5 | Diterima PO |
 | SUP-02 | Kalibrasi dan pembekuan parameter (k, threshold, chunking, prompt) | 5 | Diterima PO |
 | SUP-03 | Dry-run Ragas | 5 | Diterima PO |
-| SUP-04 | Pemilihan hosting dan estimasi biaya | 5–6 | Selesai (menunggu review) |
-| SUP-05 | Deployment dan smoke test di lingkungan target | 6 | Belum dimulai |
-| SUP-06 | Evaluasi Ragas final (3 metrik) | 6 | Belum dimulai |
+| SUP-04 | Pemilihan hosting dan estimasi biaya | 5–6 | Diterima PO |
+| SUP-05 | Deployment dan smoke test di lingkungan target | 6 | Diterima PO |
+| SUP-06 | Evaluasi Ragas final (3 metrik) | 6 | Diterima PO |
 | SUP-07 | UAT minimal 100 responden dan analisis | 6 | Belum dimulai |
 
 Nilai status: `Belum dimulai` · `Dikerjakan` · `Selesai (menunggu review)` · `Diterima PO` · `Ditunda`

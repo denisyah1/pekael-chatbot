@@ -50,7 +50,7 @@ Dokumen di `docs/scrum/` ditulis dengan bahasa sederhana sebagai bahan laporan. 
 | 3 | 6 – 12 Nov 2026 | FAISS dan alur RAG inti | ✓ 6 Nov | ✓ 12 Nov | ✓ 12 Nov | Selesai, diterima PO |
 | 4 | 13 – 19 Nov 2026 | UI Streamlit dan pengujian internal | ✓ 13 Nov | ✓ 19 Nov | ✓ 19 Nov | Selesai, diterima PO |
 | 5 | 20 – 26 Nov 2026 | Validasi ahli dan revisi | ✓ 20 Nov | ✓ 26 Nov | ✓ 26 Nov | Selesai, diterima PO |
-| 6 | 27 Nov – 3 Des 2026 | Deployment, Ragas, UAT, analisis | ✓ 27 Nov | ☐ | ☐ | Berjalan |
+| 6 | 27 Nov – 3 Des 2026 | Deployment, Ragas, UAT, analisis | ✓ 27 Nov | ✓ 3 Des | ✓ 3 Des | Selesai, diterima PO |
 
 ## Aturan Pencatatan
 

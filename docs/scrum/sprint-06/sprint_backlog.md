@@ -9,12 +9,12 @@
 |---|---|---|---|---|
 | S6-T01 | SUP-04 | Menetapkan Railway sebagai platform, memeriksa batas paket, dan menyusun estimasi biaya | Done | D-61, [log teknis](../../technical/sprint-06.md) |
 | S6-T02 | SUP-05 | Menyiapkan berkas penerapan Railway | Done | D-62, [panduan penerapan](../../technical/deployment_railway.md) |
-| S6-T03 | SUP-05 | Menerapkan Pekael di Railway dan smoke test fungsi utama | To Do | |
+| S6-T03 | SUP-05 | Menerapkan Pekael di Railway dan smoke test fungsi utama | Done | Pekael berjalan di Railway |
 | S6-T04 | PBI-08 | Menambah dan melepas dokumen tambahan dari ruang admin (dibawa dari Sprint 5) | To Do | |
 | S6-T05 | SUP-07 | Memeriksa enam pernyataan UAT Tabel 3.7 dan menyiapkan kuesioner (dibawa dari Sprint 5) | Done | [kuesioner_uat.md](kuesioner_uat.md), D-63 |
 | S6-T06 | SUP-05 | Mengukur waktu jawab di website publik pada pagi, siang, dan malam (dibawa dari Sprint 5) | To Do | |
-| S6-T07 | SUP-06 | Evaluasi akhir Ragas 38 pertanyaan dalam dua sesi dan pemeriksaan terpisah 6 pertanyaan arahan dan di luar PKL | To Do | |
-| S6-T08 | SUP-07 | Penyebaran UAT minimal 100 responden | To Do | |
+| S6-T07 | SUP-06 | Evaluasi akhir Ragas 38 pertanyaan dalam dua sesi dan pemeriksaan terpisah 6 pertanyaan arahan dan di luar PKL | Done | EXP-012 ditetapkan sebagai evaluasi akhir (D-64), EXP-011 |
+| S6-T08 | SUP-07 | Penyebaran UAT minimal 100 responden | Done | Google Form UAT |
 | S6-T09 | SUP-07 | Perhitungan skor UAT dan persentase penerimaan | To Do | |
 | S6-T10 | SUP-06, SUP-07 | Analisis hasil Ragas dan UAT, kasus gagal, dan keterbatasan | To Do | |
 | S6-T11 | Semua | Dokumentasi akhir | To Do | |
